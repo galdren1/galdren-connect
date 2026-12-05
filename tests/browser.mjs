@@ -26,10 +26,15 @@ try{
   await popup.getByRole("heading",{name:"GALDREN CONNECT"}).waitFor();
   const worker=browser.serviceWorkers().find(item=>item.url().startsWith(`chrome-extension://${id}`))??await browser.waitForEvent("serviceworker",{timeout:12000});
   if(process.env.CONNECT_LIVE!=="1"){
-    await worker.evaluate(()=>chrome.storage.local.set({
-      ["verification:https://www.mosfilm.ru/cinema/films/stalker/"]:{valid:true,until:Date.now()+60_000},
-      ["verification:https://www.culture.ru/live/movies/459/bronenosec-potemkin"]:{valid:true,until:Date.now()+60_000},
-    }));
+    await worker.evaluate(()=>{
+      globalThis.fetch=async input=>{
+        const url=new URL(input);
+        const html=url.pathname==="/search/"?'<a href="/cinema/films/stalker/">Сталкер</a>':
+          url.pathname==="/cinema/films/stalker/"?'<h1 class="lead-movie__title h-2">Сталкер</h1><span>Дата выхода:</span><span class="value">1979</span><button data-btn-modal="modal-movie-1">Смотреть фильм</button>':
+          url.pathname==="/live/movies/459/bronenosec-potemkin"?'<h1>Броненосец Потёмкин</h1><link rel="canonical" href="https://www.culture.ru/live/movies/459/bronenosec-potemkin">':"";
+        return new Response(html,{status:html?200:404,headers:{"Content-Type":"text/html"}});
+      };
+    });
   }
   await popup.getByLabel("Название фильма").fill("Сталкер");
   await popup.getByRole("button",{name:"Найти площадки"}).click();
@@ -38,7 +43,7 @@ try{
   assert.equal(await result.getAttribute("href"),"https://www.mosfilm.ru/cinema/films/stalker/");
   if(process.env.CONNECT_SCREENSHOT){
     await mkdir("artifacts",{recursive:true});
-    await popup.setViewportSize({width:355,height:480});
+    await popup.setViewportSize({width:380,height:520});
     await popup.screenshot({path:"artifacts/connect-popup.png"});
   }
   const rejected=await browser.newPage();

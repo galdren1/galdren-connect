@@ -9,21 +9,29 @@
 <body>
   <header>
     <img src="icon-48.png" width="38" height="38" alt="">
-    <div><h1>GALDREN CONNECT</h1><p>Find. Connect. Watch.</p></div>
+    <h1>GALDREN <span>CONNECT</span></h1>
   </header>
   <main>
-    <a class="cinema-status" href="http://127.0.0.1:3036/" target="_blank" rel="noopener noreferrer"><span id="cinema-status">Проверяем подключение…</span><span aria-hidden="true">↗</span></a>
+    <a class="cinema-status" href="http://127.0.0.1:3036/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i><span id="cinema-status">Проверяем подключение…</span><span aria-hidden="true">↗</span></a>
     <form id="search">
       <label for="title">Название фильма</label>
-      <input id="title" name="title" required maxlength="300" placeholder="Например, Сталкер">
+      <div class="fields">
+        <input id="title" name="title" required maxlength="300" placeholder="Например, Солярис">
+        <input id="year" name="year" type="number" min="1880" max="2100" placeholder="Год" aria-label="Год выпуска">
+      </div>
       <div class="row"><button id="submit" class="primary">Найти площадки</button><button type="button" id="cancel" hidden>Отменить</button></div>
     </form>
     <p id="status" role="status">Доступность проверяется для России.</p>
     <div id="results"></div>
+    <details id="manual" hidden>
+      <summary>Поиск на сайтах площадок</summary>
+      <p>Площадки откроются с поисковым запросом. Проверь автора публикации и условия просмотра.</p>
+      <div id="manual-links"></div>
+    </details>
     <details>
       <summary>Источники и кеш</summary>
       <label><input id="mosfilm" type="checkbox" checked> Мосфильм</label>
-      <label><input id="culture" type="checkbox" checked> Культура.РФ</label>
+      <label><input id="culture" type="checkbox" checked> Культура.РФ <small>Редакционная ссылка</small></label>
       <button id="clear" type="button">Очистить кеш</button>
     </details>
   </main>

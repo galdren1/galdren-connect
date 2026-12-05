@@ -1,6 +1,6 @@
 import { cinemaOrigins } from "./origins.js";
 import { channel, request, sourceIds, type FromWorker, type Match } from "./protocol.js";
-import { findMatches, sources, verify } from "./sources.js";
+import { cachedMatches, sources } from "./sources.js";
 
 const external=new Set<chrome.runtime.Port>();
 let running=0;
@@ -25,10 +25,10 @@ function attach(port:chrome.runtime.Port){
     const enabled=Array.isArray(config)?config.filter(id=>sourceIds.includes(id)):sourceIds;
     await Promise.all(sources.filter(source=>enabled.includes(source.id)).map(async source=>{
       try{
-        for(const item of findMatches(input,source)){
+        for await(const item of cachedMatches(source,input,AbortSignal.any([signal,AbortSignal.timeout(18000)]))){
           if(seen.has(item.url))continue;
           seen.add(item.url);
-          if(await verify(item,signal)&&!signal.aborted)send({kind:"match",item});
+          if(!signal.aborted)send({kind:"match",item});
         }
         if(!signal.aborted)send({kind:"source",result:{source:source.id,state:"done"}});
       }catch{if(!signal.aborted)send({kind:"source",result:{source:source.id,state:"offline"}});}
