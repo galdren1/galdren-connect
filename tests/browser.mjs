@@ -53,12 +53,12 @@ try{
   assert.equal(untrusted,"closed");
   if(baseURL){
     const cinema=await browser.newPage();
-    await cinema.goto(baseURL+"/title/movie/1398");
+    await cinema.goto(baseURL+"/title/movie/643");
     await cinema.getByRole("button",{name:"Где посмотреть",exact:true}).click();
     await cinema.getByRole("button",{name:"Проверить в браузере"}).click({timeout:9000});
     const connected=cinema.locator(".connect-finder");
     await connected.getByRole("link",{name:"Смотреть"}).waitFor({timeout:15000});
-    assert.equal(await connected.getByRole("link",{name:"Смотреть"}).getAttribute("href"),"https://www.mosfilm.ru/cinema/films/stalker/");
+    assert.equal(await connected.getByRole("link",{name:"Смотреть"}).getAttribute("href"),"https://www.culture.ru/live/movies/459/bronenosec-potemkin");
   }
   console.log(`Popup and origin isolation verified${baseURL?"; Cinema integration verified":""} (${customBrowser?"Yandex":"Chromium"})`);
 } finally {
