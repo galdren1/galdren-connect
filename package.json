@@ -1,0 +1,25 @@
+{
+  "name": "galdren-connect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc && node scripts/build.mjs",
+    "update": "pnpm build",
+    "test:e2e": "pnpm build && node tests/browser.mjs",
+    "package:zip": "pnpm build && node scripts/pack.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "@playwright/test": "~1.65.2",
+    "@types/chrome": "^0.3.9",
+    "@types/node": "^24.19.4",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

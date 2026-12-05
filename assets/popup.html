@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GALDREN CONNECT</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icon-48.png" width="38" height="38" alt="">
+    <div><h1>GALDREN CONNECT</h1><p>Find. Connect. Watch.</p></div>
+  </header>
+  <main>
+    <a class="cinema-status" href="http://127.0.0.1:3036/" target="_blank" rel="noopener noreferrer"><span id="cinema-status">Проверяем подключение…</span><span aria-hidden="true">↗</span></a>
+    <form id="search">
+      <label for="title">Название фильма</label>
+      <input id="title" name="title" required maxlength="300" placeholder="Например, Сталкер">
+      <div class="row"><button id="submit" class="primary">Найти площадки</button><button type="button" id="cancel" hidden>Отменить</button></div>
+    </form>
+    <p id="status" role="status">Доступность проверяется для России.</p>
+    <div id="results"></div>
+    <details>
+      <summary>Источники и кеш</summary>
+      <label><input id="mosfilm" type="checkbox" checked> Мосфильм</label>
+      <label><input id="culture" type="checkbox" checked> Культура.РФ</label>
+      <button id="clear" type="button">Очистить кеш</button>
+    </details>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

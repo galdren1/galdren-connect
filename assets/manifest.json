@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "GALDREN CONNECT",
+  "description": "Поиск подтверждённых легальных страниц фильмов. Find. Connect. Watch.",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtiCfNqT5zF95KPCdNhJ4ysQBd1IM47TMwmI4ZybbmdmvbJvFzm6j+Xq815VmAN2zjOR4W+b+kyvVlG+0o9U8EeiQ8e/Lw8txpMbSQ0lEax7UgrFPmWN3d05F+fnSJKkT2d6DvuXsXkAddG4HbGn7Y3YY04g9RKKwqUJUGAxkbMniCZPn2BfiFVx3QRj73V6nMH4rsDZYguXQVljykgpz6vyCyBFa/CQ+tx4r73cgh+cFrsAIR7FT+MsnbTxu3WP/IGyiStRz1NwFY8pPTKGaKvqL+wZrj+sQ3Q/CewTt/a50ryOtfILOvhqLI8h6aYbvvVEeo7qezGJIYuUd3KdOWwIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.mosfilm.ru/*",
+    "https://www.culture.ru/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "GALDREN CONNECT",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png"
+    }
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1/*"
+    ]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'"
+  }
+}
