@@ -55,7 +55,7 @@ try{
     const cinema=await browser.newPage();
     await cinema.goto(baseURL+"/title/movie/643");
     await cinema.getByRole("button",{name:"Где посмотреть",exact:true}).click();
-    await cinema.getByRole("button",{name:"Проверить в браузере"}).click({timeout:9000});
+    await cinema.getByRole("button",{name:/^(Проверить в браузере|Расширенный поиск)$/}).click({timeout:9000});
     const connected=cinema.locator(".connect-finder");
     await connected.getByRole("link",{name:"Смотреть"}).waitFor({timeout:15000});
     assert.equal(await connected.getByRole("link",{name:"Смотреть"}).getAttribute("href"),"https://www.culture.ru/live/movies/459/bronenosec-potemkin");
